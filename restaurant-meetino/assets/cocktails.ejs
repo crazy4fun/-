@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<section id="cocktail-menu" class="menu-section">
+    <h2 class="section-title">Авторские коктейли</h2>
+    <div class="dishes-grid">
+        <% if (cocktails.author && cocktails.author.length) { %>
+            <% cocktails.author.forEach(cocktail => { %>
+                <div class="dish-card">
+                    <div class="dish-image" style="background-image: url('<%= cocktail.image || '' %>')">
+                        <%= !cocktail.image ? 'Фото скоро появится' : '' %>
+                    </div>
+                    <div class="dish-content">
+                        <h3 class="dish-title"><%= cocktail.name %></h3>
+                        <p class="dish-description"><%= cocktail.description %></p>
+                        <div class="dish-details">
+                            <button class="details-btn">Подробнее</button>
+                            <table class="dish-table">
+                                <tr>
+                                    <th>Состав</th>
+                                </tr>
+                                <tr>
+                                    <td><%= cocktail.composition %></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>Коктейли скоро будут добавлены</p>
+        <% } %>
+    </div>
+</section>
+
+<!-- Аналогично для других типов коктейлей -->

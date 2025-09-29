@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<section id="team" class="menu-section non-full-width">
+    <h2 class="section-title">Наша команда</h2>
+    <div class="dishes-grid">
+        <% Object.keys(team).forEach(department => { %>
+            <div class="dish-card">
+                <div class="dish-content">
+                    <h3 class="dish-title"><%= department === 'waiters' ? 'Официанты' : (department === 'chefs' ? 'Повара' : 'Управление') %></h3>
+                    <ul class="team-list">
+                        <% team[department].forEach(member => { %>
+                            <li><strong><%= member.name %></strong> - <%= member.position %></li>
+                        <% }) %>
+                    </ul>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</section>

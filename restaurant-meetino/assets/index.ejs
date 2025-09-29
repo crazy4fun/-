@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Ресторан Meet'in'o</title>
+    <link rel="icon" type="image/webp" href="https://optim.tildacdn.com/tild3362-3437-4761-b031-366633393065/-/resize/348x/-/format/webp/_.png.webp">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="theme-transition">
+    <!-- Декоративные элементы -->
+    <div class="decorative-element"></div>
+    <div class="decorative-element"></div>
+    <div class="decorative-element"></div>
+
+    <!-- Progress bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <%- include('partials/header') %>
+    <%- include('partials/nav') %>
+
+    <div class="breadcrumb">
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="#about">О ресторане</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <!-- Динамическое содержимое -->
+        <%- body %>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
+
+    <%- include('partials/footer') %>
+    
+    <script src="/js/script.js"></script>
+</body>
+</html>
